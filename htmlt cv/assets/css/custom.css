@@ -1,0 +1,554 @@
+/* =====================================================================
+   custom.css  -  LD9: tamsi "edgy" tema su raudona
+   Įkeliamas PO main.css, todėl šie stiliai perrašo šablono stilius.
+   ===================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap");
+
+/* ---------- Spalvų ir šriftų kintamieji (šablonas juos naudoja visur) ---------- */
+:root {
+  --default-font: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --heading-font: "Oswald", Impact, "Arial Narrow", sans-serif;
+  --nav-font: "Barlow", system-ui, sans-serif;
+
+  --background-color: #0b0b0f;
+  --surface-color: #15151c;
+  --default-color: #d4d4d8;      /* tekstas ant tamsaus fono: ~13:1 */
+  --heading-color: #fafafa;
+  --accent-color: #ff2e4d;       /* raudona ant tamsaus fono: ~5.4:1 */
+  --contrast-color: #ffffff;
+
+  --nav-color: #d4d4d8;
+  --nav-hover-color: #ffffff;
+  --nav-background-color: #07070a;
+
+  --red: #ff2e4d;
+  --red-btn: #c1121f;            /* balta ant šios: ~6:1 */
+  --red-dark: #7f0010;
+  --red-soft: #ff6b81;
+  --panel: #101016;
+  --line: #2a2a35;
+  --glow: 0 0 22px rgba(255, 46, 77, 0.28);
+  --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  --card-border: 1px solid var(--line);
+  --card-radius: 2px;
+}
+
+.light-background {
+  --background-color: #101016;
+  --surface-color: #15151c;
+}
+
+::selection {
+  background: var(--red-btn);
+  color: #ffffff;
+}
+
+/* Raudonas slinkties juostos stilius */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #07070a; }
+::-webkit-scrollbar-thumb { background: var(--red-btn); }
+::-webkit-scrollbar-thumb:hover { background: var(--red); }
+
+/* =====================================================================
+   2. TIPOGRAFIJA
+   ===================================================================== */
+body {
+  font-family: var(--default-font);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--default-color);
+  background-color: var(--background-color);
+}
+
+p {
+  line-height: 1.8;
+  margin-bottom: 1rem;
+  color: var(--default-color);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--heading-font);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--heading-color);
+}
+
+h1 { font-size: clamp(2.6rem, 6vw, 4rem); text-shadow: 3px 3px 0 var(--red-dark); }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.55rem; color: var(--red); }
+h4 { font-size: 1.25rem; }
+h5 { font-size: 1.05rem; font-weight: 500; letter-spacing: 0.1em; color: var(--red-soft); }
+h6 { font-size: 0.95rem; letter-spacing: 0.18em; color: var(--red); }
+
+.hero h2 {
+  text-shadow: 3px 3px 0 var(--red-dark);
+}
+
+/* Sekcijų antraštės: "// ABOUT" + raudona juosta */
+.section-title h2 {
+  font-size: 2.2rem;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  color: var(--heading-color);
+  margin-bottom: 0.5rem;
+}
+
+.section-title h2::before {
+  content: "// ";
+  color: var(--red);
+}
+
+.section-title h2::after {
+  content: "";
+  display: block;
+  width: 90px;
+  height: 4px;
+  margin: 0.7rem auto 0;
+  background: var(--red);
+  box-shadow: 0 0 14px rgba(255, 46, 77, 0.7);
+  transform: skewX(-25deg);
+}
+
+/* =====================================================================
+   3a. MYGTUKAI (+ :hover, :active)
+   Be bendro "button" selektoriaus, kad nesugestų GLightbox mygtukai.
+   ===================================================================== */
+.btn,
+input[type="submit"],
+button[type="submit"],
+.php-email-form button[type="submit"] {
+  background: var(--red-btn);
+  color: #ffffff;
+  border: 0;
+  border-radius: 0;
+  padding: 0.8rem 2.2rem;
+  font-family: var(--heading-font);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease, filter 0.2s ease;
+}
+
+.btn:hover,
+input[type="submit"]:hover,
+button[type="submit"]:hover,
+.php-email-form button[type="submit"]:hover {
+  background: var(--red);
+  color: #ffffff;
+  filter: drop-shadow(0 0 10px rgba(255, 46, 77, 0.8));
+  transform: translateY(-2px);
+}
+
+.btn:active,
+input[type="submit"]:active,
+button[type="submit"]:active,
+.php-email-form button[type="submit"]:active {
+  background: var(--red-dark);
+  transform: scale(0.96);
+  filter: none;
+}
+
+.btn:focus-visible,
+button[type="submit"]:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* =====================================================================
+   3b. NUORODOS (tekste, sąrašuose, lentelėje, poraštės kreditai)
+   ===================================================================== */
+main p a,
+main li a,
+main td a,
+footer p a,
+footer .credits a {
+  color: var(--red);
+  font-weight: 600;
+  text-decoration: none;
+  background-image: linear-gradient(var(--red-btn), var(--red-btn));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0 2px;
+  padding-bottom: 1px;
+  transition: background-size 0.25s ease, color 0.25s ease;
+}
+
+main p a:visited,
+main li a:visited,
+footer .credits a:visited {
+  color: var(--red-soft);
+}
+
+main p a:hover,
+main li a:hover,
+main td a:hover,
+footer p a:hover,
+footer .credits a:hover {
+  color: #ffffff;
+  background-size: 100% 100%;
+  text-shadow: 0 0 8px rgba(255, 46, 77, 0.8);
+}
+
+main p a:active,
+main li a:active,
+main td a:active,
+footer p a:active,
+footer .credits a:active {
+  color: #ffffff;
+  background-image: linear-gradient(var(--red-dark), var(--red-dark));
+  background-size: 100% 100%;
+}
+
+/* =====================================================================
+   4a. TARPAI (margin / padding): Apie, Patirtis, Atlikti darbai
+   ===================================================================== */
+.about.section,
+.resume.section,
+.portfolio.section {
+  padding: 90px 0;
+}
+
+.about .content {
+  padding: 2rem 2.25rem;
+  margin-top: 0.5rem;
+}
+
+.about .content ul li {
+  padding-bottom: 14px;
+}
+
+.resume .resume-title {
+  margin: 1rem 0 1.75rem;
+}
+
+.resume .resume-item {
+  padding: 1.25rem 1.5rem 1.25rem 1.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.resume .resume-item.pb-0 {
+  padding-bottom: 1.25rem !important;
+}
+
+.portfolio .portfolio-filters {
+  margin-bottom: 2.5rem;
+}
+
+.portfolio .isotope-container {
+  row-gap: 1.75rem;
+}
+
+/* =====================================================================
+   4b. TURINIO BLOKAI: kraštinės, užapvalinimai, šešėliai
+   ===================================================================== */
+
+/* Apie */
+.about .content {
+  background: var(--surface-color);
+  border: var(--card-border);
+  border-top: 3px solid var(--red);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+}
+
+.about img.img-fluid {
+  border: 2px solid var(--red);
+  border-radius: var(--card-radius);
+  box-shadow: 8px 8px 0 var(--red-dark);
+}
+
+/* Patirtis */
+.resume .resume-item {
+  background: var(--surface-color);
+  border: var(--card-border);
+  border-left: 5px solid var(--red);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.resume .resume-item:hover {
+  box-shadow: var(--glow), var(--card-shadow);
+  transform: translateX(4px);
+}
+
+.resume .resume-item::before {
+  display: none;
+}
+
+.resume .resume-item h5 {
+  display: inline-block;
+  padding: 3px 14px;
+  background: var(--red-btn);
+  color: #ffffff;
+  font-family: var(--heading-font);
+  font-weight: 500;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+
+/* Atlikti darbai */
+.portfolio .portfolio-item img {
+  border: 2px solid var(--line);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.portfolio .portfolio-item:hover img {
+  border-color: var(--red);
+  box-shadow: var(--glow), var(--card-shadow);
+}
+
+.portfolio .portfolio-item .portfolio-info {
+  background-color: rgba(11, 11, 15, 0.92);
+  border-radius: var(--card-radius);
+  border-left: 5px solid var(--red);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+}
+
+.portfolio .portfolio-info h4,
+.portfolio .portfolio-info p {
+  color: #ffffff;
+}
+
+/* Paslaugos */
+.services .service-item {
+  background: var(--surface-color);
+  border: var(--card-border);
+  border-top: 4px solid var(--red);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+}
+
+.services .service-item:hover {
+  box-shadow: var(--glow), var(--card-shadow);
+}
+
+/* Kontaktai */
+.contact .info-item,
+.contact .php-email-form {
+  background: var(--surface-color);
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+}
+
+.contact .php-email-form .form-control,
+.contact .php-email-form input,
+.contact .php-email-form textarea {
+  background: var(--panel);
+  color: #f4f4f5;
+  border: 1px solid var(--line);
+  border-radius: 0;
+}
+
+.contact .php-email-form .form-control::placeholder,
+.contact .php-email-form input::placeholder,
+.contact .php-email-form textarea::placeholder {
+  color: #9ca3af;
+}
+
+.contact .php-email-form .form-control:focus,
+.contact .php-email-form input:focus,
+.contact .php-email-form textarea:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(255, 46, 77, 0.25);
+}
+
+/* =====================================================================
+   5. DU PASIRINKTI KOMPONENTAI (kiekvienam >= 3 savybės)
+   (a) Šoninė navigacija, (b) Progreso juostos, (c) „Į viršų“ mygtukas
+   ===================================================================== */
+
+/* (a) Navigacija */
+.header {
+  background: linear-gradient(180deg, #07070a 0%, #14060a 100%);
+  border-right: 2px solid var(--red);
+  box-shadow: 4px 0 24px rgba(255, 46, 77, 0.25);
+}
+
+.navmenu a,
+.navmenu a:focus {
+  color: #d4d4d8;
+  border-radius: 0;
+  font-weight: 600;
+}
+
+.navmenu a:hover,
+.navmenu .active,
+.navmenu .active:focus {
+  background: var(--red-btn);
+  color: #ffffff;
+}
+
+/* (b) Progreso juostos (Mano sugebėjimai) */
+.skills .progress-bar-wrap {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 0;
+  background: #1f1f29;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.skills .progress-bar {
+  height: 12px;
+  border-radius: 0;
+  background: linear-gradient(90deg, var(--red-dark), var(--red));
+  box-shadow: 0 0 12px rgba(255, 46, 77, 0.7);
+}
+
+.skills .progress .skill .val {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--red-soft);
+}
+
+/* (c) „Į viršų“ mygtukas */
+.scroll-top {
+  width: 48px;
+  height: 48px;
+  background: var(--red-btn);
+  border: 2px solid #ffffff;
+  border-radius: 0;
+  box-shadow: 0 0 18px rgba(255, 46, 77, 0.55);
+}
+
+.scroll-top i {
+  color: #ffffff;
+}
+
+.scroll-top:hover {
+  background: var(--red);
+}
+
+/* =====================================================================
+   PAPILDOMA UŽDUOTIS: sąrašai ir lentelė (Paslaugų sekcija)
+   ===================================================================== */
+
+/* 1a. Nenumeruotas sąrašas: raudoni "pasvirę" žymekliai su ::before */
+.services ul,
+.services ol {
+  list-style: none;
+  padding-left: 0;
+}
+
+.services ul > li {
+  position: relative;
+  padding: 0.35rem 0 0.35rem 2rem;
+}
+
+.services ul > li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0.95rem;
+  width: 12px;
+  height: 8px;
+  background: var(--red);
+  transform: skewX(-25deg);
+  box-shadow: 0 0 8px rgba(255, 46, 77, 0.7);
+}
+
+/* 1a. Numeruotas sąrašas: skaitikliai (counter) raudonuose kvadratuose */
+.services ol {
+  counter-reset: step;
+}
+
+.services ol > li {
+  counter-increment: step;
+  position: relative;
+  padding: 0.5rem 0 0.5rem 3rem;
+}
+
+.services ol > li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0.4rem;
+  width: 2.2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--red-btn);
+  color: #ffffff;
+  font-family: var(--heading-font);
+  font-size: 0.9rem;
+  font-weight: 600;
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+
+/* 1b. Įdėtinis sąrašas: tamsesnis fonas, punktyrinė linija, tuščiaviduriai žymekliai */
+.services ol > li > ul {
+  margin: 0.5rem 0 0.25rem;
+  padding: 0.5rem 1rem;
+  background: var(--panel);
+  border-left: 3px dashed var(--red);
+  font-size: 0.95rem;
+}
+
+.services ol > li > ul > li {
+  padding: 0.2rem 0 0.2rem 1.5rem;
+}
+
+.services ol > li > ul > li::before {
+  top: 0.62rem;
+  left: 2px;
+  width: 8px;
+  height: 8px;
+  background: transparent;
+  border: 2px solid var(--red);
+  box-shadow: none;
+  transform: none;
+}
+
+/* 2. Lentelė */
+.services .table-responsive {
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+}
+
+.services .table {
+  --bs-table-bg: #15151c;
+  --bs-table-color: #d4d4d8;
+  --bs-table-striped-bg: #101016;           /* 2b: zebra */
+  --bs-table-striped-color: #d4d4d8;
+  --bs-table-border-color: #2a2a35;
+  margin-bottom: 0;
+}
+
+/* 2a: antraštinė eilutė */
+.services .table thead th {
+  background-color: var(--red-btn);
+  color: #ffffff;
+  box-shadow: none;
+  border-bottom: 3px solid var(--red-dark);
+  font-family: var(--heading-font);
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* 2c: vienodi vidiniai tarpai ir lygiavimas centre */
+.services .table th,
+.services .table td {
+  padding: 1rem 1.25rem;
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* 2b: :hover efektas */
+.services .table tbody tr:hover > * {
+  --bs-table-bg-state: #2a0a10;
+  color: #ffffff;
+}
